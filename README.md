@@ -1,25 +1,181 @@
-# BinaryFetch-CLI based modern system info fetching tool.
+# BinaryFetch-CLI based fully customizable system information tool
 
-![Alt text](https://github.com/BinaryFetch-CLI/BinaryFetch/blob/5c7beffcc4306b2e3d8ef5ddec5a64cd1549dae8/Previews/03_BinaryFetch_banner.png)
+An advanced Windows system information fetcher written in C++ — featuring self-healing configuration, modular architecture, compact & detailed modes, and extreme customization.
 
-<img width="1081" height="834" alt="Screenshot 2026-09-17 024049" src="https://github.com/user-attachments/assets/5f92d7af-2896-47c2-bbd2-2c9589989092" />
-<img width="1076" height="841" alt="Screenshot 2026-09-16 222448" src="https://github.com/user-attachments/assets/920d8b30-4543-4926-8ff7-b397a249ad7a" />
+ ![alt](https://github.com/BinaryFetch-CLI/BinaryFetch-Assets/blob/main/banner-icons/BinaryFetch_banner3.png?raw=true)
+  ![Alt text](https://github.com/BinaryFetch-CLI/BinaryFetch-Assets/blob/main/banner-icons/BinaryFetch_gh3.png?raw=true) 
+ ![Alt text](https://github.com/BinaryFetch-CLI/BinaryFetch-Assets/blob/main/banner-icons/BinaryFetch_Ascii_art_tutorial_2.png?raw=true) 
 
----
+ 
+<!--![Alt text](https://github.com/InterCentury/BinaryFetch/blob/main/Visual%20Instructions/Ascii_art_tutorial.png?raw=true) -->
+## Quick Installation
+```
+Winget Install Binaryfetch
+```
+## User Customization (Only 2 Files)
 
-# What's New in BinaryFetch v1.6
+You can modify and customize them safely from `C:\Users\Public\BinaryFetch\`
 
-> **Important — v1.6 is a breaking change.** BinaryFetch is receiving continuous updates, including architectural updates. Your old BinaryFetch config no longer works on v1.6. To make BinaryFetch 1.6 work properly, please delete this folder:
->
-> ```
-> C:\Users\Public\BinaryFetch
-> ```
->
-> BinaryFetch will recreate a fresh default config on the next launch. Because BinaryFetch is receiving continuous feature and architecture updates, your current config may no longer work in future versions either. Thank you for your support.
+| File | Purpose |
+| --- | --- |
+| `BinaryArt.txt` | User ASCII art (fully editable, copy-paste-done) |
+| `BinaryFetch_Config.jsonc` | Module configuration & layout (legacy `.json` still supported) |
 
----
+BinaryFetch supports both `.jsonc` and `.json` config files side by side. The `.jsonc` format is preferred going forward because it allows comments. If only a legacy `.json` exists, it is loaded as-is. If neither exists, BinaryFetch self-heals by extracting its embedded default config as `.jsonc`.
 
-## 1. Fully Custom Color Selection from Config
+Important: BinaryFetch is receiving continuous updates, including architectural updates. Your old BinaryFetch config no longer works on v1.8. To make BinaryFetch 1.8 work properly, please delete this folder:
+
+```
+C:\Users\Public\BinaryFetch
+```
+
+BinaryFetch will recreate a fresh default config on the next launch. Because BinaryFetch is receiving continuous feature and architecture updates, your current config may no longer work in future versions either.
+
+### And also you can customize each character's Color of your `BinaryArt.txt`
+
+Use `$n` in your `BinaryArt.txt` file where `n` is the color number:
+
+| Code | Color | ANSI Code | Code | Color | ANSI Code |
+| --- | --- | --- | --- | --- | --- |
+| `$1` | Red | `\033[31m` | `$8` | Bright Red | `\033[91m` |
+| `$2` | Green | `\033[32m` | `$9` | Bright Green | `\033[92m` |
+| `$3` | Yellow | `\033[33m` | `$10` | Bright Yellow | `\033[93m` |
+| `$4` | Blue | `\033[34m` | `$11` | Bright Blue | `\033[94m` |
+| `$5` | Magenta | `\033[35m` | `$12` | Bright Magenta | `\033[95m` |
+| `$6` | Cyan | `\033[36m` | `$13` | Bright Cyan | `\033[96m` |
+| `$7` | White | `\033[37m` | `$14` | Bright White | `\033[97m` |
+|  |  |  | `$15` | Reset | `\033[0m` |
+
+### Color Code Examples
+
+```
+Single color per line:**     $1⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  Output: Entire line in red
+
+Multiple colors per line:**  $2⠀⣿⣿⣿⣿⣿⣿$3⣿⣿⣿⣿⣿⣿$1⣿⣿⣿⣿⣿⣿ Output: Green → Yellow → Red
+
+No color (default white or the default text color of your terminal): ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+Output: Standard white text
+```
+
+## Image, GIF and Video Rendering
+
+BinaryFetch adds image, GIF and video rendering beside your system information on Windows. The `art` section of the config controls four art types, and each has its own `enabled` setting.
+
+**Only one type is rendered at a time.** If more than one is enabled, BinaryFetch uses the following priority:
+
+```
+Video  >  Gif  >  Image  >  Ascii Art
+```
+
+For example, if `Video` is enabled, `Gif`, `Image` and `Ascii Art` are ignored.
+
+> **Warning**
+> Linux: image, GIF and video rendering are currently Windows-only. The Linux build supports ASCII art only. Linux support is planned for a future release.
+
+Features:
+
+- **Image rendering** — Display a static image beside your system information.
+- **Live GIF playback** — GIFs play live. Press `Ctrl + C` to exit.
+- **Native video playback** — Video is decoded with Windows Media Foundation, so no additional software is required. MP4 (H.264) is the recommended format. Audio is not played.
+- **Improved colour quality** — Images and video use ordered dithering with a finer colour palette, so gradients such as skin tones, skies and shadows render smoothly instead of showing visible banding.
+- **Transparent image support** — Transparent PNGs are cropped to their visible area, so padding is measured from the visible edge of the picture.
+- **Video stability fixes** — Resolved sheared or smeared frames and an intermittent green line at the edge of the picture.
+- **Video fade-in** — Video fades in from black once at launch. Looping does not repeat the fade.
+
+Example:
+
+```jsonc
+"art": {
+
+  // Note: as of v1.8, Linux does not support image / video / gif.
+
+  // Note: if you enable more than one of them (video, gif, image, ascii),
+  //       BinaryFetch renders only one, based on priority:
+  //       Video > Gif > Image > Ascii Art
+  "Ascii_Art": {
+    "enabled": true,
+    "padding_up": 0,
+    "padding_left": 0,
+    "padding_right": 0
+  },
+
+  // Windows paths need DOUBLE backslashes ("\\") because a single
+  // backslash is a JSON escape character. Forward slashes ("/") also work.
+  // This rule applies to Image, Gif and Video.
+  //   "G:/screenshot/sky.jpg"     -> valid
+  //   "G:\\screenshot\\sky.jpg"   -> valid
+  //   "G:\screenshot\sky.jpg"     -> invalid
+  "Image": {
+    "enabled": false,
+    "image_path": "G:\\screenshot\\hisky.jpg",
+    "image_size_percentage": 47,   // 100 = original size
+    "padding_up": 1,
+    "padding_left": 0,
+    "padding_right": 1
+  },
+
+  "Video": {
+    "enabled": false,
+    "video_path": "H:\\H_downloads\\test.mkv",
+    "flip_vertical": false,        // turn on if the video appears upside down
+    "fps": 60,                     // 1-60, never higher than the video's own frame rate
+    "image_size_percentage": 100,  // 100 = original size
+    "padding_up": 1,
+    "padding_left": 0,
+    "padding_right": 1,
+    "loop": true,
+    "cell_width_px": 0,            // 0 = auto-detect. Set only if the picture and
+    "cell_height_px": 0            // the info text do not line up in your terminal
+  },
+
+  "Gif": {
+    // Gif uses live rendering, press Ctrl + C to exit
+    "enabled": false,
+    "gif_path": "G:\\gif\\test.gif",
+    "image_size_percentage": 200,  // 100 = original size
+    "padding_up": 1,
+    "padding_left": 0,
+    "padding_right": 1,
+    "loop": true,
+    "viewer_mode": true,
+    "speed_multiplier": 1.0,
+    "max_frames": 0
+  }
+}
+```
+
+ **Note:** Image, GIF and video rendering require a terminal with Sixel support, such as Windows Terminal 1.22 or newer.
+> ## BinaryFetch Editor
+
+<p align="center">
+  <a href="https://github.com/BinaryFetch-CLI/BinaryFetch-Editor">
+    <img src="https://raw.githubusercontent.com/BinaryFetch-CLI/BinaryFetch-Editor/7f3b1bae8d7a9473c6376a5cf84d23f34d26cf3f8b70de7e83aaafd09bdc1467/BinaryFetch-icons/3-pencil.svg" alt="BinaryFetch Editor" width="120">
+  </a>
+</p>
+
+<p align="center">
+  <strong>Optional visual editor for BinaryFetch's config and ASCII art.</strong><br>
+  A separate Windows desktop project for <code>BinaryFetch_Config.jsonc</code> and <code>BinaryArt.txt</code>.
+</p>
+
+- **Optional by design** — BinaryFetch works without it. Use the editor only if you want a graphical way to edit the existing config system.
+- **Edits the same files** — reads and writes BinaryFetch's normal JSONC config and ASCII art file; no new format and no migration.
+- **Covers the common edits** — drag and drop media, toggle and reorder modules, adjust theme colors, and edit ASCII color prefixes with live preview.
+- **Safe saves** — only changed values are rewritten, comments are preserved, and a timestamped `.bak` backup is created before every save.
+  ![Alt text](https://github.com/BinaryFetch-CLI/BinaryFetch-Editor/blob/main/BinaryFetch-icons/BinaryFetch_editor.png?raw=true)
+
+<p align="center">
+  <a href="https://github.com/BinaryFetch-CLI/BinaryFetch-Editor"><strong>Open BinaryFetch Editor →</strong></a>
+</p>
+
+## Simplified Updating
+
+The installer now removes the previous `C:\Users\Public\BinaryFetch` folder automatically, so you no longer need to delete old files manually. This prevents conflicts with outdated configuration files. BinaryFetch recreates its default configuration and ASCII art on first run.
+
+> **Warning**
+> Your customised settings will be reset. Installing v1.8 deletes your existing `BinaryFetch_Config.jsonc` and `BinaryArt.txt`. Back them up before installing if you want to keep them.
+
+## Fully Custom Color Selection from Config
 
 Every color used by BinaryFetch now comes from the top-level `colors` object in the config. No color name is hardcoded in the application logic anymore. You can define any color name you want, with no limit.
 
@@ -67,13 +223,10 @@ How resolution works:
 
 - Invalid color values are skipped. In debug builds, a warning is printed for each invalid entry.
 - If the `colors` section is absent, BinaryFetch still runs. Every lookup degrades to plain white through a single hardcoded safety net.
-- Because all modules read through the palette, changing one entry retints every element that references it.
 
----
+## JSON and JSONC Config Support
 
-## 2. JSON and JSONC Config Support
-
-BinaryFetch 1.6 supports two config extensions side by side:
+BinaryFetch supports two config extensions side by side:
 
 - `.jsonc` — preferred going forward, parsed with comments allowed.
 - `.json` — legacy, still parsed exactly as before. Comments are now allowed here too, but a comment-free file behaves identically either way, so nothing already deployed breaks.
@@ -87,48 +240,11 @@ Resolution order, checked fresh on every launch:
 
 So if you delete your `.json` later with no `.jsonc` present, BinaryFetch will recreate a fresh `.jsonc` default on the next run. Nothing ever overwrites a config file that already exists.
 
-The technical change is `ignore_comments = true` in the JSON parser. A file with zero comments, which describes every existing `.json` config, parses byte-for-byte the same way as before. This is purely additive and requires no migration step for anyone already running BinaryFetch.
+<img width="1081" height="834" alt="BinaryFetch_preview_xi" src="https://github.com/user-attachments/assets/01bf0393-ab1f-4b62-9986-12272e268b27" />
 
----
+## New Modern Default Theme — Bitsmooth Lite
 
-## 3. Sixel Image Support for Windows Terminal
-
-BinaryFetch 1.6 adds image support through the `art` section. Images are rendered using Sixel graphics, which Windows Terminal supports.
-
-```jsonc
-"art": {
-    "Ascii_Art": {
-        "enabled": true,
-        "padding_up": 0,
-        "padding_left": 0,
-        "padding_right": 0
-    },
-    "Image": {
-        "enabled": false,
-        "image_path": "G:\\screenshot\\hisky.jpg",
-        "image_size_percentage": 47,
-        "padding_up": 1,
-        "padding_left": 0,
-        "padding_right": 1
-    }
-}
-```
-
-Notes on Windows paths:
-
-- Windows paths need double backslashes `\\` because a single backslash is a JSON escape character.
-- Forward slashes `/` also work.
-- Valid: `"G:/screenshot/sky.jpg"`
-- Valid: `"G:\\screenshot\\sky.jpg"`
-- Invalid: `"G:\screenshot\sky.jpg"`
-
-You can toggle ASCII art and images independently. Padding is configurable on all sides. If your terminal does not support Sixel, the image will not render even if everything is configured correctly.
-
----
-
-## 4. New Modern Default Theme — Bitsmooth Lite
-
-BinaryFetch 1.6 ships with a new default theme called Bitsmooth Lite. It is a softened, pastel version of the base palette, designed to be easier on the eyes during long terminal sessions.
+BinaryFetch ships with a new default theme called Bitsmooth Lite. It is a softened, pastel version of the base palette, designed to be easier on the eyes during long terminal sessions.
 
 The theme defines:
 
@@ -139,13 +255,13 @@ The theme defines:
 
 All values are truecolor hex codes or plain RGB. You can replace any of them with your own values. Because every module reads colors through the config manager, changing the theme is a config-only operation.
 
----
+## Adjust Section and Element Order
 
-## 5. Adjust Section and Element Order
-
-BinaryFetch 1.6 introduces full ordering control. You can adjust the order of each core module, both compact and detailed. Everything is under your control.
+BinaryFetch introduces full ordering control. You can adjust the order of each core module, both compact and detailed. Everything is under your control.
 
 The key is `section_order` at the top level of the config. It is an array of section names.
+
+Example:
 
 ```jsonc
 "section_order": [
@@ -181,13 +297,13 @@ How to use it:
 - Comment out an entry to disable that whole section.
 - Make sure to keep commas correct when commenting entries in or out.
 - Non-string entries are silently skipped.
-- If the array is empty or missing, BinaryFetch falls back to its built-in default layout.
+- If the array is empty or missing, BinaryFetch won't show the section.
 
----
-
-## 6. UTF-8 Support and Emoji Control
+## UTF-8 Support and Emoji Control
 
 BinaryFetch now supports UTF-8 format. This means you can use emoji everywhere in labels, prefixes, and strings, unless your terminal does not support it.
+
+There is a global `emoji` section:
 
 ```jsonc
 "emoji": {
@@ -202,89 +318,103 @@ BinaryFetch now supports UTF-8 format. This means you can use emoji everywhere i
   - `"text"` — appends U+FE0E, the text presentation selector, to eligible glyphs.
   - `"color"` — appends U+FE0F, the emoji presentation selector, to eligible glyphs.
 
-Note: the comment in the default config mentions `"mono"` for a guaranteed flat look, but the 1.6 validation only accepts `"auto"`, `"color"`, and `"text"`. Any other value falls back to `"auto"` and prints a warning in debug builds.
+Note: the comment in the default config mentions `"mono"` for a guaranteed flat look, but the validation only accepts `"auto"`, `"color"`, and `"text"`. Any other value falls back to `"auto"` and prints a warning in debug builds.
 
 Malformed or truncated UTF-8 sequences fall back to treating the single byte as-is, so a stray byte never corrupts or crashes the rest of the string.
 
----
+## Config Schema Reference
 
-## 7. Expanded ConfigManager Architecture
+The config may look big and messy at first glance, but it is fully predictable. Every sub-module, whether a field or a sub-value inside a group, is built from exactly two parts:
 
-The most important architectural addition in v1.6 is the expanded `ConfigManager` class, which now owns:
+1. `label`
+2. `value`
 
-- Platform config loading (Dev, ReleaseSource, and user Public modes)
-- JSON/JSONC resolution and self-healing
-- Color palette parsing (`parseColorValue`, `loadColorPalette`, `resolveColor`)
-- Emoji presentation (`loadEmojiSettings`, `applyEmojiStyle`)
-- Section and subsection alias resolution
-- Nested boolean, string, int, color, and string-array lookups
-- Layout order through `getLayoutOrder()`
+Each of those always follows the same shape:
 
-Every module now pulls its labels, prefixes, colors, and toggles through `ConfigManager`'s public wrappers, so no module needs to know about JSON parsing, color formats, or emoji handling.
-
----
-
-## 8. Self-Healing Improvements
-
-BinaryFetch still never breaks due to user mistakes (except JSON syntax errors). v1.6 adds:
-
-* Invalid color values → skipped, falls back to safe defaults
-* Invalid emoji style → falls back to `"auto"`
-* Missing `colors` section → all lookups degrade to plain white
-* Missing JSON/JSONC config → recreated from default schema
-* Deleted directories → recreated silently
-
----
-
-## 9. Common Customization Recipes
-
-**Hide a whole section (e.g. BIOS info):**
 ```jsonc
-"detailed_bios_and_motherboard": { "enabled": false }
+label: { prefix, prefix_color, text, color, suffix, suffix_color }
+value: { prefix, prefix_color, color, suffix, suffix_color }
 ```
 
-**Show clock speed before core count in the compact CPU line:**
-```jsonc
-"compact_processor": { "order": ["clock", "cores_threads", "name"] }
+Some keys are left out where they have no use case. An omitted key simply means empty or no effect. Nothing breaks.
+
+Section-level toggles:
+
+- `enabled` — toggles a whole section.
+- `sections` — toggles named subsections inside a module.
+- `labels` — overrides label text.
+- `prefixes` — overrides prefix text.
+- `colors` — overrides colors inside a section.
+
+Alias fallbacks are built in for common keys:
+
+- `item` can fall back to `|->`, `~`, or `#`.
+- `item_alt` can fall back to `#->`.
+- `header` can fall back to `#-` or `>>~`.
+
+### BinaryFetch feature lists text preview...you can toggle and customize each module
+
+![Alt text](https://github.com/InterCentury/BinaryFetch/blob/main/Previews/Timeline%201%20(2).gif?raw=true)
+
+**Features Overview: Compact Modules:**
+
+```
+Date/Time: Hour/ Minute/ Second/ Day/ MonthName/ MonthNum/ Year/ WeekNum/ DayName/ LeapYear
+OS:          Name/ Build/ Architecture/ Uptime
+CPU:         Name/ Cores/ Threads/ Clock
+GPU:         Name/ Usage/ VRAM/ Frequency
+Display:     Index/ Name/ Resolution/ Scale/ Upscale/ RefreshRate
+Memory:      Total/ Free/ UsedPercent
+Audio:       InputName/ InputStatus/ OutputName/ OutputStatus
+Performance: CPU/ GPU/ RAM/ Disk
+User:        Username/ Domain/ UserType
+Network:     Name/ Type/ IP
+Disk:        DriveLetter/ UsedPercent/ Capacity
 ```
 
-**Retheme everything from cyan to magenta:** change the value of `"cyan"` under `"colors"` to whatever magenta hex or RGB you prefer. Because all modules read through the palette, one edit retints every cyan element at once.
+**Features Overview: Detailed Modules:**
 
-**Reorder your whole fetch screen** (e.g. put GPU info right after CPU info): edit the `"section_order"` list near the top of the file and move `"detailed_graphics_card"` up next to `"detailed_processor"`.
-
-**Show an image instead of ASCII art:**
-```jsonc
-"art": {
-  "Ascii_Art": { "enabled": false },
-  "Image": {
-    "enabled": true,
-    "image_path": "C:/Users/Public/Pictures/banner.jpg",
-    "image_size_percentage": 50
-  }
-}
+```
+Memory:       Total/ Free/ UsedPercent/ ModuleCap/ ModuleType/ ModuleSpeed
+Storage:      DriveLetter/ StorageType/ UsedSpace/ TotalSpace/ UsedPercent/ 
+              FileSystem/ ExtStatus/ ReadSpeed/ WriteSpeed/ SerialNumber/ 
+              PredictedRead/ PredictedWrite
+Network:      Name/ Type/ LocalIP/ PublicIP/ Locale/ MAC/ UploadSpeed/ DownloadSpeed
+DummyNetwork: Name/ Type/ LocalIP/ ReadSpeed/ WriteSpeed
+OS:           Name/ Build/ Architecture/ Kernel/ Uptime/ InstallDate/ Serial
+CPU:          Brand/ Utilization/ CurrentSpeed/ BaseSpeed/ Cores/ LogicalProcs/ 
+              Sockets/ Virtualization/ L1Cache/ L2Cache/ L3Cache
+GPU:          Name/ Memory/ Usage/ Vendor/ Driver/ Temperature/ CoreCount/ PrimaryName/ 
+              PrimaryVRAM/ PrimaryFreq
+Display:      Index/ Name/ CurrentRes/ RefreshRate/ NativeRes/ AspectRatio/ Scaling/ 
+              Upscale/ DSRStatus/ DSRType
+BIOS/MB:      BiosVendor/ BiosVersion/ BiosDate/ MotherboardModel/ MotherboardManufacturer
+User:         Username/ ComputerName/ Domain
+Performance:  Uptime/ CPUUsage/ RAMUsage/ DiskUsage/ GPUUsage
+Audio/Power:  OutputDevices/ InputDevices/ PowerStatus/ BatteryPercent/ ChargingStatus
 ```
 
-**Turn off all emoji and use plain text icons:**
-```jsonc
-"emoji": { "enabled": false }
+**Technical Overview: Classes (27 total)**
+
+```
+[AsciiArt.cpp ][ConfigManager.cpp ][LivePrinter.cpp ][OSInfo.cpp ]
+[CPUInfo.cpp ][MemoryInfo.cpp ][GPUInfo.cpp ][DetailedGPUInfo.cpp ]
+[StorageInfo.cpp ][NetworkInfo.cpp ][UserInfo.cpp ]
+[PerformanceInfo.cpp ][DisplayInfo.cpp ][ExtraInfo.cpp ]
+[SystemInfo.cpp ][CompactAudio.cpp ][CompactOS.cpp ]
+[CompactCPU.cpp ][CompactMemory.cpp ][CompactSystem.cpp ]
+[CompactGPU.cpp ][CompactPerformance.cpp ][CompactUser.cpp ]
+[CompactNetwork.cpp ][DiskInfo.cpp ][TimeInfo.cpp ][CompactScreen]
 ```
 
----
+**Q: What about the Linux version of Binary Fetch?**
 
-## Migration Notes
-
-1. Delete `C:\Users\Public\BinaryFetch` before running BinaryFetch 1.6.
-2. On the next launch, BinaryFetch will extract its embedded default config as `BinaryFetch_Config.jsonc`.
-3. If you have a legacy `BinaryFetch_Config.json` and no `.jsonc`, BinaryFetch will still load it as-is. It will not be upgraded automatically. To use all 1.6 features, remove the old file and let BinaryFetch create a fresh `.jsonc`, or manually rename and update the file.
-4. Because BinaryFetch is receiving continuous feature and architecture updates, current config may no longer work in future versions. Keep a backup of any customizations you make, and be prepared to reapply them after major updates.
-5. For developers using `ConfigMode::Dev` or `ConfigMode::ReleaseSource`, the paths are:
-   - `src\BinaryFetch\resources\Dev_jsonc\Dev_BinaryFetch_Config.jsonc`
-   - `src\BinaryFetch\resources\Default_JSON_theme_windows_RC\Default_BinaryFetch_Config.jsonc`
-
----
+**A:** It's under development. Note that image, GIF and video rendering are currently Windows-only; the Linux build supports ASCII art only, with Linux rendering support planned for a future release.
 
 **Q: Does Binary Fetch share user data?**
+
 **A:** No. Binary Fetch does not collect or share any user data.
 
 **Q: Does Binary Fetch run in the background?**
+
 **A:** No. Binary Fetch is a CLI tool and only runs when the command is executed in the terminal.
